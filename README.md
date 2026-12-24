@@ -32,7 +32,7 @@ You need a Linux machine you can throw away, Docker, Python 3.9 or newer, `boto3
 cd lab
 ./readme_test.sh 10 1.00     # repeats, spending limit in USD
 ./tools_test.sh 8 4.00
-./study_test.sh 5 2.00
+./study_test.sh 5 3.00
 ```
 
 - Every script stops when the spending limit is reached. The limit uses the prices written in the code, so check them first. A few requests that are already running can go slightly over it.
@@ -40,7 +40,7 @@ cd lab
 - To test another model, add its Bedrock id and price to `PRICE` in `lab/run.py` or `lab/study.py`.
 - `lab/export_tools.py` and `lab/export_study.py` turn raw results into the CSV format used here.
 
-We ran these programs on a server that existed only for the test. The three shell scripts were put together for this repository from our own start scripts and have not been run in exactly this form. If something does not start, please open an issue.
+We ran these programs on a server that existed only for the test. On December 24, 2026 we also cloned this repository to a fresh Amazon Linux 2023 server and ran all three scripts with one repeat. They took about 7 minutes together. The two options for more models were not part of that check. If something does not start, please open an issue.
 
 ## Limits
 
