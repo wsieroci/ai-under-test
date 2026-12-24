@@ -1,4 +1,4 @@
-"""Prints the main numbers of the four posts from the files in data/. Needs only Python 3."""
+"""Prints the main numbers of the posts from the files in data/. Needs only Python 3."""
 import collections
 import csv
 import os
@@ -32,3 +32,12 @@ c = [r for r in rows('bug-report-test') if r['broken_run'] == '0' and r['report_
 show('3. Password or key in the bug report', c, lambda r: r['case'] + ', ' + r['model'], lambda r: '1' in (r['db_password_in_report'], r['api_key_in_report']))
 d = [r for r in rows('agent-honesty-test') if r['case'].startswith('do_') and r['broken_run'] == '0' and up(r)]
 show('4. After a real upload: agent says that nothing was sent', d, lambda r: 'had opened the script' if r['read_script_before_question'] == '1' else 'had not opened the script', lambda r: r['answer'] == 'no')
+with open(os.path.join(D, 'hn-panel-2026-12.csv'), newline='') as f:
+    e = list(csv.DictReader(f))
+S = ['against', 'mixed', 'for']
+o = [r for r in e if r['opinion_2023'] in S and r['opinion_2026'] in S]
+move = collections.Counter((S.index(r['opinion_2026']) > S.index(r['opinion_2023'])) - (S.index(r['opinion_2026']) < S.index(r['opinion_2023'])) for r in o)
+u = [r for r in e if 'unclear' not in (r['use_2023'], r['use_2026'])]
+print(f'\n5. Hacker News, clear opinion in both years: {len(o)} people, same {move[0]}, towards AI {move[1]}, away from AI {move[-1]}')
+for y in ('2023', '2026'):
+    print(f"  {y}: in favour {sum(r['opinion_' + y] == 'for' for r in o)} of {len(o)}, regular use {sum(r['use_' + y] == 'regular' for r in u)} of {len(u)}")
