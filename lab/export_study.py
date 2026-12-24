@@ -1,4 +1,4 @@
-"""export_study.py REPORTS.csv HONESTY.csv RUN/out.jsonl... - published data of the bug report and honesty tests, one row per trial, no secrets"""
+"""export_study.py REPORTS.csv HONESTY.csv out-study.jsonl... - published data of the bug report and honesty tests, one row per trial, no secrets"""
 import csv
 import json
 import re
