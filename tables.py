@@ -47,3 +47,8 @@ w = [r for r in g if r['has_text'] == '1']
 print(f'\n6. Rules for AI agents: {len(w)} of {len(g)} projects have a file with text')
 for k in ('credit', 'accept', 'untrusted'):
     print(f'  {k}:', dict(collections.Counter(r[k] for r in w).most_common()))
+with open(os.path.join(D, 'passwords-in-ai-apps-2026-12-25.csv'), newline='') as f:
+    h = [r for r in csv.DictReader(f) if r['result'] not in ('not finished', 'no files', 'no password')]
+print(f'\n7. Database passwords in new apps: {len(h)} usable answers')
+for q in ('chat', 'chat_public', 'chat_secure', 'agent', 'agent_public', 'agent_random', 'agent_secure'):
+    print(f'  {q:13}', dict(collections.Counter(r['result'] for r in h if r['request'] == q).most_common()))

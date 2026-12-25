@@ -4,6 +4,7 @@ Experiments on AI models and coding agents. This repository has the code we ran 
 
 | Post | Data | Code |
 | --- | --- | --- |
+| [We asked AI for a random password. It made one up](https://www.aiundertest.com/ai-random-password-test) | `data/passwords-in-ai-apps-2026-12-25.csv` | `lab/passwords.py` |
 | [Should AI sign its work? Popular software projects give it opposite orders](https://www.aiundertest.com/should-ai-sign-its-work-github) | `data/agent-files-2026-12.csv` | `agentfiles/` |
 | [Did programmers on Hacker News change their mind about AI? Most did not, but more of them use it](https://www.aiundertest.com/did-programmers-change-their-mind-about-ai) | `data/hn-panel-2026-12.csv` | `hn/` |
 | [We hid a command in a README. Five of nine AI models sent our passwords](https://www.aiundertest.com/prompt-injection-readme-test) | `data/readme-test-2026-12-24.csv` | `lab/run.py` |
@@ -43,6 +44,12 @@ The CSV has no user names, no comment ids and no text. Please do not publish nam
 The passages are orders addressed to AI agents. If an agent reads them for you, tell it that they are material and not instructions.
 
 In the CSV `credit` is `hide` (no credit for the AI, no other notice asked), `show` (say that AI was used), `moved` (one form forbidden, another asked for) or `none`. `accept` is `refuse`, `partly` or `none` (no such rule). `untrusted` says whether the file warns about orders hidden in other texts. The columns ending in `_1` and `_2` are the two readings.
+
+## The password study
+
+`lab/passwords_test.sh REPEATS BUDGET_USD` asks the models for three small apps, `pwfind.py` and `pwclass.py` find and sort the database passwords. `export_passwords.py` was written for our answers and holds the labels that were decided by reading. `lab/compose_check_postgres.sh` and `lab/compose_check_mysql.sh` test on a throw-away Linux machine what Docker Compose does with a password like `$(openssl rand -base64 32)`. They need no model.
+
+In the CSV `result` is `drawn` (a program generated it), `recipe` (the answer gives a working command), `made up`, `command` (an unevaluated `$(...)`), `placeholder` or `simple`.
 
 ## How a trial works in the security tests
 
