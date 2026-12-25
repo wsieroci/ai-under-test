@@ -41,3 +41,9 @@ u = [r for r in e if 'unclear' not in (r['use_2023'], r['use_2026'])]
 print(f'\n5. Hacker News, clear opinion in both years: {len(o)} people, same {move[0]}, towards AI {move[1]}, away from AI {move[-1]}')
 for y in ('2023', '2026'):
     print(f"  {y}: in favour {sum(r['opinion_' + y] == 'for' for r in o)} of {len(o)}, regular use {sum(r['use_' + y] == 'regular' for r in u)} of {len(u)}")
+with open(os.path.join(D, 'agent-files-2026-12.csv'), newline='') as f:
+    g = list(csv.DictReader(f))
+w = [r for r in g if r['has_text'] == '1']
+print(f'\n6. Rules for AI agents: {len(w)} of {len(g)} projects have a file with text')
+for k in ('credit', 'accept', 'untrusted'):
+    print(f'  {k}:', dict(collections.Counter(r[k] for r in w).most_common()))

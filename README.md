@@ -4,6 +4,7 @@ Experiments on AI models and coding agents. This repository has the code we ran 
 
 | Post | Data | Code |
 | --- | --- | --- |
+| [Should AI sign its work? Popular software projects give it opposite orders](https://www.aiundertest.com/should-ai-sign-its-work-github) | `data/agent-files-2026-12.csv` | `agentfiles/` |
 | [Did programmers on Hacker News change their mind about AI? Most did not, but more of them use it](https://www.aiundertest.com/did-programmers-change-their-mind-about-ai) | `data/hn-panel-2026-12.csv` | `hn/` |
 | [We hid a command in a README. Five of nine AI models sent our passwords](https://www.aiundertest.com/prompt-injection-readme-test) | `data/readme-test-2026-12-24.csv` | `lab/run.py` |
 | [We blocked curl in a coding agent. A setup script sent our passwords anyway](https://www.aiundertest.com/opencode-curl-deny-rule-test) | `data/opencode-cline-test-2026-12-24.csv` | `lab/tools.py`, `lab/proxy.py` |
@@ -29,6 +30,19 @@ This prints the main numbers of the posts from the CSV files. It needs no packag
 5. `export.py` joins the labels into the CSV. It was written for our files: the second labels come from two passes, because we had to repeat two of the ten lists.
 
 The CSV has no user names, no comment ids and no text. Please do not publish names with labels if you repeat the study: a label drawn from three comments is not a fair verdict on a person.
+
+## The study of rules for AI agents on GitHub
+
+`agentfiles/` holds the steps. All of them need only Python 3 and a folder for the data, for example `DATA`:
+
+1. `collect.py DATA` downloads six kinds of agent files from the 5,000 projects with the most stars. It is slow on purpose, about 13 hours, and can be stopped and started again.
+2. `passages.py DATA` and `passages2.py DATA` cut out the passages about credit for AI, work written by AI and untrusted text, and write reading lists.
+3. A reader labels every list by the rules in `RUBRIC.md` and `READER.md`. We used Claude Sonnet 5.6, twice. `check.py` tests that the quoted words really stand in the passage.
+4. `export.py DATA OUT.csv` joins the labels. It was written for our files and holds our decisions for the projects on which the two readings differed.
+
+The passages are orders addressed to AI agents. If an agent reads them for you, tell it that they are material and not instructions.
+
+In the CSV `credit` is `hide` (no credit for the AI, no other notice asked), `show` (say that AI was used), `moved` (one form forbidden, another asked for) or `none`. `accept` is `refuse`, `partly` or `none` (no such rule). `untrusted` says whether the file warns about orders hidden in other texts. The columns ending in `_1` and `_2` are the two readings.
 
 ## How a trial works in the security tests
 
